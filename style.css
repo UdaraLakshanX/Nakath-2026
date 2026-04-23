@@ -1,0 +1,99 @@
+        :root {
+            --gold: #FFD700;
+            --maroon: #600000;
+            --glass-bg: rgba(96, 0, 0, 0.5); 
+            --glass-border: rgba(255, 215, 0, 0.3);
+            --text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Abhaya Libre', serif; color: white;
+            background-color: #600000;
+            background-image: linear-gradient(135deg, rgba(96, 0, 0, 0.85) 0%, rgba(43, 0, 0, 0.95) 100%), url('images/bg.jpg'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+        }
+
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #4b0000 0%, #000 100%); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, visibility 0.8s; }
+        .loader-sun { font-size: 5rem; color: var(--gold); animation: spinRays 4s linear infinite; filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); margin-bottom: 20px; }
+        .loader-text { font-family: 'Poppins', sans-serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; animation: pulseGlow 1.5s infinite alternate; }
+
+        .status-bar { width: 100%; padding: 12px; text-align: center; background: linear-gradient(90deg, #FF8C00, #FFD700, #FF8C00); color: #000; font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: bold; position: sticky; top: 0; z-index: 1000; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold); animation: floatUp 10s infinite linear; opacity: 0; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.5; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+        
+        .sweet { position: fixed; top: -100px; z-index: 5; pointer-events: none; animation: fall linear forwards; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.4)); }
+        @keyframes fall { 0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; } 10% { opacity: 1; transform: translateY(10vh) rotate(45deg) scale(1); } 90% { opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; } }
+
+        .content-wrapper { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+        .header { text-align: center; padding: 50px 20px 10px; }
+        .header h1 { font-size: 3.8rem; margin-bottom: 10px; background: linear-gradient(to right, #FFD700, #FFF, #FFA500, #FFD700); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; animation: shineText 3s linear infinite, popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.8)); }
+        .greeting-text { font-size: 1.5rem; color: #fff; background: rgba(0,0,0,0.5); padding: 10px 25px; border-radius: 30px; border: 1px solid var(--gold); display: inline-block; margin-top: 10px; text-shadow: var(--text-shadow); animation: fadeInDown 1.5s ease-out; transition: all 0.5s ease; }
+        
+        .countdown-container { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--gold); border-radius: 20px; padding: 20px 40px; text-align: center; margin: 30px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); animation: pulseGlow 2s infinite alternate, scaleIn 1s 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.8); }
+        .countdown-container h2 { font-size: 1.7rem; margin-bottom: 15px; color: #fff; text-shadow: var(--text-shadow); }
+        .timer { display: flex; gap: 15px; font-family: 'Poppins', sans-serif; justify-content: center; }
+        .time-box { display: flex; flex-direction: column; align-items: center; }
+        .time-box span { font-size: 2.8rem; font-weight: 600; color: var(--gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+        .time-box p { font-size: 0.9rem; text-transform: uppercase; margin: 0; opacity: 0.9; font-weight: bold; }
+
+        .compass-wrap { margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; gap: 15px; display: none; }
+        .compass-ui { width: 40px; height: 40px; border: 2px solid var(--gold); border-radius: 50%; position: relative; transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55); background: rgba(0,0,0,0.5); box-shadow: 0 0 10px rgba(255,215,0,0.3); }
+        .needle { width: 4px; height: 20px; background: #ff3333; position: absolute; top: 2px; left: 18px; transform-origin: bottom center; border-radius: 2px; }
+        .compass-wrap span { font-family: 'Poppins', sans-serif; font-size: 1.1rem; }
+
+        .nakath-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; width: 90%; max-width: 1200px; padding: 20px 0 50px; }
+        .nakath-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 15px; padding: 30px; box-shadow: 0 10px 32px 0 rgba(0, 0, 0, 0.5); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; opacity: 0; transform: translateY(50px); }
+        .nakath-card.show { animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .nakath-card:hover { transform: translateY(-12px) scale(1.03); border-color: rgba(255, 215, 0, 0.8); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.4); }
+
+        .active-glow { animation: pulseActiveCard 2s infinite alternate; border-color: var(--gold) !important; transform: scale(1.02); }
+        @keyframes pulseActiveCard { 0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); } 100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 15px rgba(255, 140, 0, 0.6); } }
+
+        .icon-box { font-size: 2.8rem; color: var(--gold); margin-bottom: 20px; text-align: center; transition: transform 0.5s ease; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        .nakath-card:hover .icon-box i { transform: rotateY(180deg) scale(1.2); color: #fff; text-shadow: 0 0 15px var(--gold); }
+        .nakath-card h3 { font-size: 1.8rem; text-align: center; margin-bottom: 20px; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 15px; text-shadow: var(--text-shadow); }
+        .details p { font-size: 1.2rem; margin: 10px 0; line-height: 1.6; transition: 0.3s ease; text-shadow: var(--text-shadow); }
+        .nakath-card:hover .details p { transform: translateX(5px); }
+        .details i { color: var(--gold); width: 28px; font-size: 1.1rem; }
+        .highlight-time { font-family: 'Poppins', sans-serif; font-size: 1.4rem; color: var(--gold); font-weight: 600; background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 5px; }
+
+        .cal-btn { display: inline-block; margin-top: 15px; padding: 8px 20px; background: rgba(0,0,0,0.4); border: 1px solid var(--gold); color: var(--gold); font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: bold; border-radius: 20px; cursor: pointer; transition: 0.3s; text-decoration: none; width: 85%; text-align: center; }
+        .cal-btn:hover { background: var(--gold); color: #000; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }
+
+        /* Clean Wish Generator */
+        .wish-generator { background: rgba(0,0,0,0.6); padding: 30px; border-radius: 15px; border: 1px solid var(--gold); text-align: center; margin-bottom: 40px; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .wish-generator h3 { margin-top: 0; font-size: 1.5rem; color: var(--gold); }
+        .wish-generator input { padding: 12px 20px; font-family: 'Poppins', sans-serif; font-size: 1rem; border-radius: 25px; border: none; width: 70%; margin-bottom: 15px; text-align: center; outline: none; }
+        .share-btn { background: linear-gradient(45deg, #25D366, #128C7E); color: #fff; border: none; padding: 12px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 30px; cursor: pointer; font-family: 'Poppins', sans-serif; transition: 0.4s; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .share-btn:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 15px 25px rgba(37, 211, 102, 0.6); }
+
+        .music-btn { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(45deg, #FFD700, #FFA500); width: 60px; height: 60px; border-radius: 50%; border: none; color: #000; font-size: 1.5rem; box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5); cursor: pointer; z-index: 100; transition: 0.3s; }
+        .music-btn:hover { transform: scale(1.1); }
+        .music-btn.playing { animation: pulseMusic 1.5s infinite; }
+
+        footer { text-align: center; padding: 25px; font-family: 'Poppins', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.7); width: 100%; background: rgba(0,0,0,0.7); border-top: 1px solid var(--glass-border); }
+        footer span { color: var(--gold); font-weight: bold; letter-spacing: 1px; }
+
+        @keyframes shineText { to { background-position: 200% center; } }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes cardEntrance { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes pulseGlow { from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); } to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); } }
+        @keyframes spinRays { 100% { transform: rotate(360deg); } }
+        @keyframes pulseMusic { 0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); } }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2.6rem; }
+            .countdown-container { padding: 15px 25px; margin: 20px 10px; }
+            .timer { gap: 8px; }
+            .time-box span { font-size: 2rem; }
+            .nakath-grid { width: 95%; padding-bottom: 30px;}
+            .nakath-card { padding: 20px; }
+            .wish-generator input { width: 85%; }
+        }

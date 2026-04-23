@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සිංහල හා හින්දු අලුත් අවුරුදු නැකැත් - 2026 | By UdaraX</title>
+    
+    <meta name="description" content="UdaraX වෙතින් සියලුම නැකැත් චාරිත්‍ර, පුන්‍ය කාලය, සහ දිශාවන් නිවැරදිව එකම තැනකින් බලන්න.">
+    <meta property="og:title" content="2026 අලුත් අවුරුදු නැකැත් | UdaraX">
+    <meta property="og:description" content="2026 සිංහල හා හින්දු අලුත් අවුරුදු නැකැත් සියල්ලම එකම තැනකින්.">
+    <meta property="og:image" content="images/og-preview.jpg">
+    <meta name="theme-color" content="#600000">
+
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="preloader">
+        <i class="fa-solid fa-sun loader-sun"></i>
+        <div class="loader-text">නැකැත් සූදානම් වෙමින් පවතී...</div>
+    </div>
+
+    <div class="status-bar" id="punya-status">
+        <i class="fa-solid fa-bell"></i> දැන් උදාවී ඇත්තේ පුන්‍ය කාලයයි. ආගමික වතාවත්වල නිරත වන්න.
+    </div>
+
+    <div class="particles" id="particles"></div>
+    <audio id="bgMusic" src="raban.mp3" loop preload="auto"></audio>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()"><i class="fa-solid fa-music"></i></button>
+
+    <div class="content-wrapper">
+        <div class="header">
+            <h1>2026 සිංහල හා හින්දු අලුත් අවුරුදු නැකැත්</h1>
+            <div class="greeting-text" id="dynamic-greeting"><b>UdaraX</b> වෙතින් ඔබට සුබ පරණ අවුරුද්දක් වේවා! <i class="fa-solid fa-hands-praying"></i></div>
+        </div>
+
+        <div class="countdown-container">
+            <h2 id="next-nakatha-title">මීළඟ නැකතට තව...</h2>
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span><p>දින</p></div>
+                <div class="time-box"><span>:</span></div>
+                <div class="time-box"><span id="hours">00</span><p>පැය</p></div>
+                <div class="time-box"><span>:</span></div>
+                <div class="time-box"><span id="minutes">00</span><p>මිනිත්තු</p></div>
+                <div class="time-box"><span>:</span></div>
+                <div class="time-box"><span id="seconds">00</span><p>තත්පර</p></div>
+            </div>
+            
+            <div class="compass-wrap" id="compass-container">
+                <div class="compass-ui" id="compass-ui"><div class="needle"></div></div>
+                <span>බැලිය යුතු දිශාව: <b id="direction-name" style="color: var(--gold);">නැගෙනහිර</b></span>
+            </div>
+        </div>
+
+        <div class="nakath-grid" id="nakath-grid">
+            <div class="nakath-card" id="card-0">
+                <div class="icon-box"><i class="fa-solid fa-moon"></i></div>
+                <h3>නව සඳ බැලීම</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> පරණ අවුරුද්දට: අප්‍රේල් 09 බ්‍රහස්පතින්දා</p>
+                    <p><i class="fa-regular fa-calendar-days"></i> අලුත් අවුරුද්දට: අප්‍රේල් 24 සිකුරාදා</p>
+                </div>
+            </div>
+
+            <div class="nakath-card" id="card-1">
+                <div class="icon-box"><i class="fa-solid fa-sun"></i></div>
+                <h3>අලුත් අවුරුදු උදාව</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> අප්‍රේල් 14 අඟහරුවාදා</p>
+                    <p><i class="fa-regular fa-clock"></i> වෙලාව: <span class="highlight-time">පෙ.ව. 08:09 ට</span></p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cal-btn" onclick="addReminder('අලුත් අවුරුදු උදාව', 2026, 4, 14, 8, 9); return false;"><i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න</a>
+                </div>
+            </div>
+
+            <div class="nakath-card" id="card-2">
+                <div class="icon-box"><i class="fa-solid fa-utensils"></i></div>
+                <h3>ආහාර පිසීම</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> අප්‍රේල් 14 අඟහරුවාදා</p>
+                    <p><i class="fa-regular fa-clock"></i> වෙලාව: <span class="highlight-time">පෙ.ව. 08:35 ට</span></p>
+                    <p><i class="fa-solid fa-shirt"></i> වර්ණය: රන්වන් පැහැති</p>
+                    <p><i class="fa-regular fa-compass"></i> දිශාව: නැගෙනහිර</p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cal-btn" onclick="addReminder('ආහාර පිසීම', 2026, 4, 14, 8, 35); return false;"><i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න</a>
+                </div>
+            </div>
+
+            <div class="nakath-card" id="card-3">
+                <div class="icon-box"><i class="fa-solid fa-handshake"></i></div>
+                <h3>වැඩ ඇල්ලීම, ගනුදෙනු හා ආහාර අනුභවය</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> අප්‍රේල් 14 අඟහරුවාදා</p>
+                    <p><i class="fa-regular fa-clock"></i> වෙලාව: <span class="highlight-time">පෙ.ව. 09:42 ට</span></p>
+                    <p><i class="fa-solid fa-shirt"></i> වර්ණය: රන්වන් පැහැති</p>
+                    <p><i class="fa-regular fa-compass"></i> දිශාව: නැගෙනහිර</p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cal-btn" onclick="addReminder('වැඩ ඇල්ලීම හා ආහාර අනුභවය', 2026, 4, 14, 9, 42); return false;"><i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න</a>
+                </div>
+            </div>
+
+            <div class="nakath-card" id="card-4">
+                <div class="icon-box"><i class="fa-solid fa-spa"></i></div>
+                <h3>හිසතෙල් ගෑම</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> අප්‍රේල් 15 බදාදා</p>
+                    <p><i class="fa-regular fa-clock"></i> වෙලාව: <span class="highlight-time">පෙ.ව. 07:16 ට</span></p>
+                    <p><i class="fa-solid fa-leaf"></i> හිසට: නුග පත් | පයට: කරඳ පත්</p>
+                    <p><i class="fa-solid fa-shirt"></i> වර්ණය: කොළ පැහැති</p>
+                    <p><i class="fa-regular fa-compass"></i> දිශාව: දකුණ</p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cal-btn" onclick="addReminder('හිසතෙල් ගෑම', 2026, 4, 15, 7, 16); return false;"><i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න</a>
+                </div>
+            </div>
+
+            <div class="nakath-card" id="card-5">
+                <div class="icon-box"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>රැකී රක්ෂා සඳහා පිටත්ව යෑම</h3>
+                <div class="details">
+                    <p><i class="fa-regular fa-calendar-days"></i> අප්‍රේල් 17 සිකුරාදා</p>
+                    <p><i class="fa-regular fa-clock"></i> වෙලාව: <span class="highlight-time">පෙ.ව. 06:28 ට</span></p>
+                    <p><i class="fa-solid fa-shirt"></i> වර්ණය: නිල් පැහැති</p>
+                    <p><i class="fa-regular fa-compass"></i> දිශාව: උතුර</p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#" class="cal-btn" onclick="addReminder('රැකී රක්ෂා පිටත්ව යෑම', 2026, 4, 17, 6, 28); return false;"><i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wish-generator">
+            <h3><i class="fa-solid fa-gift"></i> ඔයාගේ නමින් සුබ පතන්න!</h3>
+            <p style="color: #ddd; margin-bottom: 15px; font-size: 0.9rem;">නම ඇතුළත් කර ලස්සන WhatsApp පණිවිඩයක් යාලුවන්ට යවන්න.</p>
+            <input type="text" id="userNameInput" placeholder="ඔයාගේ නම මෙතන Type කරන්න..." autocomplete="off">
+            <br>
+            <button class="share-btn" onclick="shareSite()"><i class="fa-brands fa-whatsapp"></i> WhatsApp හරහා යවන්න</button>
+        </div>
+
+        <footer>
+            <p>Developed with passion by <span>UdaraX</span> | 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
