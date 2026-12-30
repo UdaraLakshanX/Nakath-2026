@@ -1,16 +1,16 @@
-# 🌼 Nakath-2026
+# 🌼 Nakath-2027
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Project-Nakath--2026-8B0000?style=for-the-badge&logo=firefoxbrowser" alt="Nakath 2026" />
+  <img src="https://img.shields.io/badge/Project-Nakath--2027-8B0000?style=for-the-badge&logo=firefoxbrowser" alt="Nakath 2027" />
   <img src="https://img.shields.io/badge/Status-Ready-32CD32?style=for-the-badge" alt="Status" />
   <img src="https://img.shields.io/badge/Frontend-HTML%20%2F%20CSS%20%2F%20JavaScript-FFD700?style=for-the-badge" alt="Frontend" />
 </p>
 
-A creative festive web experience for the 2026 Sinhala and Hindu New Year, designed as a beautiful countdown page with auspicious timings, lucky directions, ritual reminders, and shareable wishes.
+A creative festive web experience for the 2027 Sinhala and Hindu New Year, designed as a beautiful countdown page with auspicious timings, lucky directions, ritual reminders, and shareable wishes.
 
 ## ✨ What this project does
 
-Nakath-2026 is a single-page website that celebrates the Sinhala and Hindu New Year with:
+Nakath-2027 is a single-page website that celebrates the Sinhala and Hindu New Year with:
 
 - live countdown to the next auspicious time
 - reminder cards for key rituals and activities
@@ -41,7 +41,7 @@ Nakath-2026 is a single-page website that celebrates the Sinhala and Hindu New Y
 ## 📁 Project Structure
 
 ```bash
-Nakath-2026/
+Nakath-2027/
 ├── index.html
 ├── style.css
 ├── script.js
@@ -99,9 +99,9 @@ Each ritual includes a button that opens a Google Calendar event with the correc
 
 You can easily adapt this project by:
 
-- updating the event dates and times in `script.js`
+- updating the 2027 Nakath dates, times, colors, directions, and Punya Kalaya inside `NAKATH_CONFIG` and `NAKATH_ITEMS` at the top of `script.js`
 - changing colors and themes in `style.css`
-- altering text content in `index.html`
+- altering static text content in `index.html`
 - replacing the background music file `raban.mp3`
 
 ## 📸 Preview
@@ -110,7 +110,7 @@ This project is designed as a festive landing page with a traditional warm color
 
 ## 🙏 Credits
 
-Created with passion for the 2026 Sinhala and Hindu New Year celebration.
+Created with passion for the 2027 Sinhala and Hindu New Year celebration.
 
 ## 📜 License
 
