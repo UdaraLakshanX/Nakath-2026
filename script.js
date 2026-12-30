@@ -1,27 +1,23 @@
 /* =========================================================
-   2027 NAKATH CONFIGURATION (Edit all dates & times here)
+   2027 OFFICIAL NAKATH CONFIGURATION (UTC+05:30 / SLST)
    ========================================================= */
 const NAKATH_CONFIG = {
     year: 2027,
-    // Countdown target defaults to April 14, 2027 at 00:00:00 (Sri Lanka local time).
-    // Once official New Year dawn time is announced, update hour/minute below
-    // and set confirmed: true on the corresponding items in NAKATH_ITEMS.
-    newYearTarget: new Date(2027, 3, 14, 0, 0, 0).getTime(),
-    newYearNote: "2027 අප්‍රේල් 14 — නිල නැකැත් වෙලාවන් ප්‍රකාශයට පත් වූ පසු යාවත්කාලීන කරනු ලැබේ.",
-    // Set enabled: true and update start/end once official Punya Kalaya times are announced.
+    // Official Dawn of the New Year: April 14, 2027 at 15:29:00 (UTC+05:30)
+    newYearTarget: new Date("2027-04-14T15:29:00+05:30").getTime(),
+    newYearNote: "2027 අප්‍රේල් 14 බදාදා ප.ව. 03.29 (ශ්‍රී ලංකා වේලාව / UTC+05:30)",
+    // Official Punya Kalaya: April 14, 2027 from 09:05 to 21:53 (UTC+05:30)
     punyaKalaya: {
-        enabled: false,
-        start: new Date(2027, 3, 13, 0, 0, 0).getTime(),
-        end: new Date(2027, 3, 14, 0, 0, 0).getTime()
+        enabled: true,
+        start: new Date("2027-04-14T09:05:00+05:30").getTime(),
+        end: new Date("2027-04-14T21:53:00+05:30").getTime()
     }
 };
 
 /*
-   Each item below renders a card in the Nakath section AND feeds the countdown,
-   compass direction, and Google Calendar reminder button.
-   - To confirm an item: fill in dateText, timeText, color/direction/deg/extra,
-     set datetime: { year: 2027, month: 4, day: 14, hour: 8, minute: 0 },
-     and change confirmed: true.
+   Official 2027 Sri Lanka Nakath Schedule.
+   Each item renders a card in the Nakath section and powers the countdown,
+   active-card glow, compass direction, and Google Calendar reminders.
 */
 const NAKATH_ITEMS = [
     {
@@ -29,98 +25,155 @@ const NAKATH_ITEMS = [
         icon: "fa-solid fa-moon",
         title: "නව සඳ බැලීම",
         countdownLabel: null,
-        confirmed: false,
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: "පරණ අවුරුද්දට", value: "[දිනය යාවත්කාලීන කරන්න]" },
-            { icon: "fa-regular fa-calendar-days", label: "අලුත් අවුරුද්දට", value: "[දිනය යාවත්කාලීන කරන්න]" }
+            { icon: "fa-regular fa-calendar-days", label: "චන්ද්‍ර වර්ෂය", value: "2027 අප්‍රේල් 09 සිකුරාදා" },
+            { icon: "fa-regular fa-calendar-days", label: "සූර්ය වර්ෂය", value: "2027 මැයි 07 සිකුරාදා" }
         ],
-        datetime: null,
+        isoStart: null,
+        isoEnd: null,
         direction: null,
         deg: null
     },
     {
         id: "card-1",
-        icon: "fa-solid fa-sun",
-        title: "අලුත් අවුරුදු උදාව",
-        countdownLabel: "අලුත් අවුරුදු උදාවට",
-        confirmed: false,
+        icon: "fa-solid fa-droplet",
+        title: "පරණ අවුරුද්ද සඳහා ස්නානය",
+        countdownLabel: null,
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: null, value: "අප්‍රේල් 14 බදාදා" },
-            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "[වෙලාව යාවත්කාලීන කරන්න]", highlight: true }
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 12 සඳුදා" },
+            { icon: "fa-solid fa-leaf", label: "විස්තරය", value: "දිවුල්පත් යුෂ මිශ්‍ර නානු ගා ස්නානය" }
         ],
-        datetime: null, // Example: { year: 2027, month: 4, day: 14, hour: 8, minute: 9 }
-        reminderTitle: "අලුත් අවුරුදු උදාව",
+        isoStart: null,
+        isoEnd: null,
         direction: null,
         deg: null
     },
     {
         id: "card-2",
-        icon: "fa-solid fa-utensils",
-        title: "ආහාර පිසීම",
-        countdownLabel: "ආහාර පිසීමේ නැකතට",
-        confirmed: false,
+        icon: "fa-solid fa-hands-praying",
+        title: "පුණ්‍ය කාලය",
+        countdownLabel: null, // Tracked by the top Punya Kalaya status banner
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: null, value: "අප්‍රේල් 14 බදාදා" },
-            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "[වෙලාව යාවත්කාලීන කරන්න]", highlight: true },
-            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "[වර්ණය]" },
-            { icon: "fa-regular fa-compass", label: "දිශාව", value: "[දිශාව]" }
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 14 බදාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "පෙ.ව. 09.05 සිට ප.ව. 09.53 දක්වා", highlight: true }
         ],
-        datetime: null,
-        reminderTitle: "ආහාර පිසීම",
+        isoStart: "2027-04-14T09:05:00+05:30",
+        isoEnd: "2027-04-14T21:53:00+05:30",
+        reminderTitle: "පුණ්‍ය කාලය",
         direction: null,
         deg: null
     },
     {
         id: "card-3",
-        icon: "fa-solid fa-handshake",
-        title: "වැඩ ඇල්ලීම, ගනුදෙනු හා ආහාර අනුභවය",
-        countdownLabel: "වැඩ ඇල්ලීමේ නැකතට",
-        confirmed: false,
+        icon: "fa-solid fa-sun",
+        title: "අලුත් අවුරුදු උදාව",
+        countdownLabel: "2027 අලුත් අවුරුදු උදාවට",
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: null, value: "අප්‍රේල් 14 බදාදා" },
-            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "[වෙලාව යාවත්කාලීන කරන්න]", highlight: true },
-            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "[වර්ණය]" },
-            { icon: "fa-regular fa-compass", label: "දිශාව", value: "[දිශාව]" }
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 14 බදාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "ප.ව. 03.29 ට", highlight: true }
         ],
-        datetime: null,
-        reminderTitle: "වැඩ ඇල්ලීම හා ආහාර අනුභවය",
+        isoStart: "2027-04-14T15:29:00+05:30",
+        isoEnd: null,
+        reminderTitle: "අලුත් අවුරුදු උදාව",
         direction: null,
         deg: null
     },
     {
         id: "card-4",
-        icon: "fa-solid fa-spa",
-        title: "හිසතෙල් ගෑම",
-        countdownLabel: "හිසතෙල් ගෑමේ නැකතට",
-        confirmed: false,
+        icon: "fa-solid fa-utensils",
+        title: "ආහාර පිසීම",
+        countdownLabel: "ආහාර පිසීමේ නැකතට",
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: null, value: "[දිනය යාවත්කාලීන කරන්න]" },
-            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "[වෙලාව යාවත්කාලීන කරන්න]", highlight: true },
-            { icon: "fa-solid fa-leaf", label: "හිසට / පයට", value: "[පත් වර්ග]" },
-            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "[වර්ණය]" },
-            { icon: "fa-regular fa-compass", label: "දිශාව", value: "[දිශාව]" }
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 14 බදාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "ප.ව. 06.18 ට", highlight: true },
+            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "කොළ (Green)" },
+            { icon: "fa-regular fa-compass", label: "දිශාව", value: "උතුර (North)" },
+            { icon: "fa-solid fa-bowl-rice", label: "විස්තරය", value: "මුං මිශ්‍ර කිරිබතක් හා කැවිලි පිළියෙළ කිරීම" }
         ],
-        datetime: null,
-        reminderTitle: "හිසතෙල් ගෑම",
-        direction: null,
-        deg: null
+        isoStart: "2027-04-14T18:18:00+05:30",
+        isoEnd: null,
+        reminderTitle: "ආහාර පිසීම",
+        direction: "උතුර (North)",
+        deg: 0
     },
     {
         id: "card-5",
-        icon: "fa-solid fa-briefcase",
-        title: "රැකී රක්ෂා සඳහා පිටත්ව යෑම",
-        countdownLabel: "රැකී රක්ෂා පිටත්ව යෑමට",
-        confirmed: false,
+        icon: "fa-solid fa-handshake",
+        title: "වැඩ ඇල්ලීම, ගනුදෙනු කිරීම හා ආහාර අනුභවය",
+        countdownLabel: "වැඩ ඇල්ලීමේ නැකතට",
+        confirmed: true,
         details: [
-            { icon: "fa-regular fa-calendar-days", label: null, value: "[දිනය යාවත්කාලීන කරන්න]" },
-            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "[වෙලාව යාවත්කාලීන කරන්න]", highlight: true },
-            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "[වර්ණය]" },
-            { icon: "fa-regular fa-compass", label: "දිශාව", value: "[දිශාව]" }
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 14 බදාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "ප.ව. 08.18 ට", highlight: true },
+            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "කොළ (Green)" },
+            { icon: "fa-regular fa-compass", label: "දිශාව", value: "උතුර (North)" }
         ],
-        datetime: null,
-        reminderTitle: "රැකී රක්ෂා පිටත්ව යෑම",
-        direction: null,
-        deg: null
+        isoStart: "2027-04-14T20:18:00+05:30",
+        isoEnd: null,
+        reminderTitle: "වැඩ ඇල්ලීම, ගනුදෙනු කිරීම හා ආහාර අනුභවය",
+        direction: "උතුර (North)",
+        deg: 0
+    },
+    {
+        id: "card-6",
+        icon: "fa-solid fa-spa",
+        title: "හිසතෙල් ගෑම",
+        countdownLabel: "හිසතෙල් ගෑමේ නැකතට",
+        confirmed: true,
+        details: [
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 17 සෙනසුරාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "පෙ.ව. 07.04 ට", highlight: true },
+            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "නිල් (Blue)" },
+            { icon: "fa-regular fa-compass", label: "දිශාව", value: "උතුර (North)" },
+            { icon: "fa-solid fa-leaf", label: "විස්තරය", value: "හිසට නුග පත් ද පයට කරඳ පත් ද තබා නුග පත් යුෂ මිශ්‍ර නානු හා තෙල් ගා ස්නානය" }
+        ],
+        isoStart: "2027-04-17T07:04:00+05:30",
+        isoEnd: null,
+        reminderTitle: "හිසතෙල් ගෑම",
+        direction: "උතුර (North)",
+        deg: 0
+    },
+    {
+        id: "card-7",
+        icon: "fa-solid fa-briefcase",
+        title: "රැකීරක්ෂා සඳහා පිටත්ව යෑම",
+        countdownLabel: "රැකීරක්ෂා පිටත්ව යෑමට",
+        confirmed: true,
+        details: [
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 21 බදාදා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "පෙ.ව. 06.15 ට", highlight: true },
+            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "කොළ (Green)" },
+            { icon: "fa-regular fa-compass", label: "දිශාව", value: "දකුණ (South)" },
+            { icon: "fa-solid fa-bowl-rice", label: "විස්තරය", value: "මුංඇට මිශ්‍ර කිරිබතක් අනුභව කර පිටත්ව යෑම" }
+        ],
+        isoStart: "2027-04-21T06:15:00+05:30",
+        isoEnd: null,
+        reminderTitle: "රැකීරක්ෂා සඳහා පිටත්ව යෑම",
+        direction: "දකුණ (South)",
+        deg: 180
+    },
+    {
+        id: "card-8",
+        icon: "fa-solid fa-seedling",
+        title: "පැළ සිටුවීම",
+        countdownLabel: "පැළ සිටුවීමේ නැකතට",
+        confirmed: true,
+        details: [
+            { icon: "fa-regular fa-calendar-days", label: null, value: "2027 අප්‍රේල් 22 බ්‍රහස්පතින්දා" },
+            { icon: "fa-regular fa-clock", label: "වෙලාව", value: "පෙ.ව. 11.38 ට", highlight: true },
+            { icon: "fa-solid fa-shirt", label: "වර්ණය", value: "කහ / රන්වන් (Yellow / Gold)" },
+            { icon: "fa-regular fa-compass", label: "දිශාව", value: "උතුර (North)" }
+        ],
+        isoStart: "2027-04-22T11:38:00+05:30",
+        isoEnd: null,
+        reminderTitle: "පැළ සිටුවීම",
+        direction: "උතුර (North)",
+        deg: 0
     }
 ];
 
@@ -150,7 +203,7 @@ function renderNakathCards() {
         const card = document.createElement('article');
         card.className = 'nakath-card';
         card.id = item.id;
-        card.style.animationDelay = `${0.2 + (index * 0.12)}s`;
+        card.style.animationDelay = `${0.15 + (index * 0.1)}s`;
 
         const statusBadge = item.confirmed
             ? ''
@@ -166,11 +219,11 @@ function renderNakathCards() {
 
         let reminderHtml = '';
         if (item.reminderTitle) {
-            if (item.confirmed && item.datetime) {
-                const { year, month, day, hour, minute } = item.datetime;
+            if (item.confirmed && item.isoStart) {
+                const endArg = item.isoEnd ? `'${item.isoEnd}'` : 'null';
                 reminderHtml = `
                     <div class="card-actions">
-                        <a href="#" class="cal-btn" onclick="addReminder('${item.reminderTitle}', ${year}, ${month}, ${day}, ${hour}, ${minute}); return false;">
+                        <a href="#" class="cal-btn" onclick="addReminder('${item.reminderTitle}', '${item.isoStart}', ${endArg}); return false;">
                             <i class="fa-regular fa-calendar-plus"></i> Reminder දාන්න
                         </a>
                     </div>`;
@@ -216,10 +269,9 @@ function shareSite() {
     }
 }
 
-function addReminder(title, year, month, day, h, m) {
-    // Convert Sri Lanka local time (UTC+5:30) to UTC for Google Calendar
-    const start = new Date(Date.UTC(year, month - 1, day, h - 5, m - 30));
-    const end = new Date(start.getTime() + 30 * 60000);
+function addReminder(title, isoStart, isoEnd) {
+    const start = new Date(isoStart);
+    const end = isoEnd ? new Date(isoEnd) : new Date(start.getTime() + 30 * 60000);
     const formatStr = (d) => d.toISOString().replace(/-|:|\.\d+/g, '');
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title + " (නැකත)")}&dates=${formatStr(start)}/${formatStr(end)}&details=${encodeURIComponent("UdaraX වෙතින් " + NAKATH_CONFIG.year + " අලුත් අවුරුදු නැකත් සිහිකැඳවීම.")}`;
     window.open(url, '_blank');
@@ -366,18 +418,15 @@ let hasFiredConfetti = false;
 
 function getCountdownTarget(now) {
     const confirmedUpcoming = NAKATH_ITEMS
-        .filter(item => item.confirmed && item.datetime && item.countdownLabel)
-        .map(item => {
-            const { year, month, day, hour, minute } = item.datetime;
-            return {
-                id: item.id,
-                title: item.countdownLabel + " තව...",
-                time: new Date(year, month - 1, day, hour, minute, 0).getTime(),
-                dir: item.direction,
-                deg: item.deg,
-                isPlaceholder: false
-            };
-        })
+        .filter(item => item.confirmed && item.isoStart && item.countdownLabel)
+        .map(item => ({
+            id: item.id,
+            title: item.countdownLabel + " තව...",
+            time: new Date(item.isoStart).getTime(),
+            dir: item.direction,
+            deg: item.deg,
+            isDawn: item.id === "card-3"
+        }))
         .filter(entry => entry.time > now)
         .sort((a, b) => a.time - b.time);
 
@@ -387,12 +436,12 @@ function getCountdownTarget(now) {
 
     if (NAKATH_CONFIG.newYearTarget > now) {
         return {
-            id: "card-1",
+            id: "card-3",
             title: `${NAKATH_CONFIG.year} අලුත් අවුරුදු උදාවට තව...`,
             time: NAKATH_CONFIG.newYearTarget,
             dir: null,
             deg: null,
-            isPlaceholder: true
+            isDawn: true
         };
     }
 
@@ -435,7 +484,7 @@ function updateTimer() {
         if (timerEl) timerEl.style.display = "flex";
 
         if (noteEl) {
-            noteEl.style.display = nextTarget.isPlaceholder ? "block" : "none";
+            noteEl.style.display = nextTarget.isDawn ? "block" : "none";
             noteEl.innerText = NAKATH_CONFIG.newYearNote;
         }
 
